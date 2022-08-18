@@ -1,9 +1,17 @@
 ```mermaid
 flowchart TD
     E_max10 -->|"(1)"| E_total10
+    E_max1year["E_max>10"] -->|"(2)"| E_total1year["E_total>10"]
     E_total10 -->|"(3)"| cloud
     E_total10 -->|"(3)"| inhalation
     E_total10 -->|"(3)"| surface
+    E_total1year -->|"(4)"| cloud
+    E_total1year -->|"(4)"| inhalation
+    E_total1year -->|"(4)"| surface
+    E_total1year -->|"(4)"| food
+    E_total1year -->|"(4)"| inner_irradiation
+    E_total1year -->|"(4)"| x_max
+    inner_irradiation --> not_implemented((Not implemented))
     subgraph cloud
         E_cloud -->|"(5)"| R_cloud{{R_cloud}}
     end
@@ -18,6 +26,23 @@ flowchart TD
     end
     surface -->|"(6)"| deposition
     surface -->|"(6)"| residence
+    subgraph food
+        E_food -->|"(9)"| R_food{{R_food}}
+    end
+    food -->|"(9)"| food_intake
+    food -->|"(9)"| nuclide_intake
+    subgraph food_intake
+        U_food -->|"(10)"| E_r{{E_r}}
+        U_food -->|"(10)"| E_6{{E_6}}
+        U_food -->|"(10)"| U_food6{{U_food6}}
+    end
+    subgraph nuclide_intake
+        C_n -->|"A1(6)"| K_1n{{K_1n}}
+        C_n -->|"A1(6)"| K_2n{{K_2n}}
+    end
+    nuclide_intake -->|"A1(6)"| concentration_integrals
+    nuclide_intake -->|"A1(6)"| deposition
+    nuclide_intake -->|"A1(6)"| sediment_detachment
     subgraph residence
         K -->|"(7)"| λ_r{{λ_r}}
         K -->|"(7)"| λ_l{{λ_l}}
