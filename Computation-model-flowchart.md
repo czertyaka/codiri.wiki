@@ -70,9 +70,9 @@ flowchart TD
     end
     subgraph Legend
         direction LR
-        start1[*] -->|"(#N), where #N stanbs for formula number"| end1[ ]
+        start1[*] -->|"(#N), where #N stands for formula number"| end1[ ]
         style end1 height:0px;
-        start2[*] -->|"A#M(#N), where #N stanbs for formula number from Appendix #M"| end2[ ]
+        start2[*] -->|"A#M(#N), where #N stands for formula number from Appendix #M"| end2[ ]
         style end2 height:0px;
         user_input_vals[/*/] --> user_input[[User input]]
         reference_vals{{*}} --> db[(Database)]
