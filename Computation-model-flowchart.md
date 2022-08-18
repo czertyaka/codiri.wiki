@@ -74,7 +74,7 @@ flowchart TD
         style end1 height:0px;
         start2[*] -->|"A#M(#N), where #N stands for formula number from Appendix #M"| end2[ ]
         style end2 height:0px;
-        user_input_vals[/*/] --> user_input[[User input]]
+        user_input_vals[/*/] --> user_input[/User input/]
         reference_vals{{*}} --> db[(Database)]
     end
 ```
