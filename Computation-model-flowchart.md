@@ -2,61 +2,75 @@
 * blue stands for reference data
 
 ```mermaid
-graph TD
+flowchart TD
     E_max10 --> E_total10
-    E_total10 --> E_cloud
-    E_total10 -->|not IRG| E_inh
-    E_total10 -->|not IRG| E_surf
-    E_cloud --> R_cloud
-    E_cloud --> C
-    E_inh --> R_inh
-    E_inh --> U_inh
-    E_inh --> C
-    E_surf --> R_surf
-    E_surf --> K
-    E_surf --> Cl
-    K --> λ_l
-    K --> λ_r
-    K --> t_l
-    Cl --> C
-    Cl --> C_z
-    Cl --> V_g
-    Cl --> Λ
-    Λ --> K_0
-    Λ --> I
-    Λ --> K_r
-    C_z --> Q
-    C_z --> G_z
-    C --> Q
-    C --> G
-    G --> a
-    G --> F
-    G --> u
-    G --> z
-    G --> σ_z
-    G --> σ_y
-    G --> GZ["G(z)"]
-    GZ --> H_mix
-    GZ --> H_j
-    σ_z --> p_z
-    σ_z --> q_z
-    σ_y --> p_y
-    σ_y --> q_y
-    F --> F_rad
-    F --> F_dry
-    F --> F_wet
-    G_z --> a
-    G_z --> F
-    G_z --> u
-    G_z --> σ_y
-    F_rad --> u
-    F_rad --> λ_r
-    F_dry --> V_g
-    F_dry --> u
-    F_dry --> σ_z
-    F_dry --> H_j
-    F_wet --> Λ
-    F_wet --> u
+    E_total10 --> cloud
+    E_total10 -->|not IRG| inhalation
+    E_total10 -->|not IRG| surface
+    subgraph cloud
+        E_cloud --> R_cloud
+    end
+    cloud --> concentration_integrals
+    subgraph inhalation
+        E_inh --> R_inh
+        E_inh --> U_inh
+    end
+    inhalation --> concentration_integrals
+    subgraph surface
+        E_surf --> R_surf
+    end
+    surface --> deposition
+    surface --> residence
+    subgraph residence
+        K --> λ_r
+        K --> λ_l
+        K --> t_l
+    end
+    subgraph deposition
+        Cl --> V_g
+    end
+    deposition --> concentration_integrals
+    deposition --> sediment_detachment
+    subgraph sediment_detachment
+        Λ --> K_0
+        Λ --> K_r
+        Λ --> I
+    end
+    subgraph concentration_integrals
+        C --> Q
+        C_z --> Q
+    end
+    concentration_integrals --> dilution
+    subgraph dilution
+        G --> z
+        G --> u
+        G --> a
+        G_z --> a
+    end
+    dilution --> depletion
+    dilution --> vert_dispersion_factor
+    dilution --> dispersion_coeffs
+    subgraph depletion
+        F --> F_rad
+        F --> F_dry
+        F --> F_wet
+    end
+    depletion --> dilution
+    depletion --> dispersion_coeffs
+    depletion --> vert_dispersion_factor
+    depletion --> deposition
+    depletion --> sediment_detachment
+    depletion --> residence
+    subgraph vert_dispersion_factor
+        GZ["G(z)"] --> H_mix
+        GZ --> H_j
+    end
+    subgraph dispersion_coeffs
+        σ_z --> p_z
+        σ_z --> q_z
+        σ_y --> p_y
+        σ_y --> q_y
+    end
     style R_surf fill:#00008b
     style U_inh fill:#00008b
     style R_inh fill:#00008b
