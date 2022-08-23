@@ -41,7 +41,6 @@ flowchart TD
         C_n -->|"A1(6)"| K_2n{{K_2n}}
     end
     nuclide_intake -->|"A1(6)"| concentration_integrals
-    nuclide_intake -->|"A1(6)"| deposition
     nuclide_intake -->|"A1(6)"| sediment_detachment
     subgraph residence
         K -->|"(7)"| λ_r{{λ_r}}
